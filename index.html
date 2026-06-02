@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright Future Academy - School Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div>
+                        <h1 class="school-name">Bright Future Academy</h1>
+                        <p class="school-tagline">Excellence in Education</p>
+                    </div>
+                </div>
+
+                <nav class="nav-menu">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#news" class="nav-link">News</a>
+                    <a href="#events" class="nav-link">Events</a>
+                    <a href="#staff" class="nav-link">Staff</a>
+                    <a href="#admissions" class="nav-link">Admissions</a>
+                    <a href="#portal" class="nav-link">Parent Portal</a>
+                </nav>
+
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <nav class="mobile-menu" id="mobileMenu">
+                <a href="#home" class="mobile-nav-link">Home</a>
+                <a href="#news" class="mobile-nav-link">News</a>
+                <a href="#events" class="mobile-nav-link">Events</a>
+                <a href="#staff" class="mobile-nav-link">Staff</a>
+                <a href="#admissions" class="mobile-nav-link">Admissions</a>
+                <a href="#portal" class="mobile-nav-link">Parent Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2 class="hero-title">Welcome to Bright Future Academy</h2>
+            <p class="hero-subtitle">Nurturing Minds, Building Futures</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.querySelector('#admissions').scrollIntoView({behavior: 'smooth'})">Apply Now</button>
+                <button class="btn btn-secondary" onclick="document.querySelector('#news').scrollIntoView({behavior: 'smooth'})">Latest News</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news" id="news">
+        <div class="container">
+            <div class="section-header">
+                <h2>Latest News & Updates</h2>
+                <p>Stay informed with the latest happenings at our school</p>
+            </div>
+
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-image">📰</div>
+                    <div class="news-content">
+                        <span class="news-date">June 15, 2024</span>
+                        <h3>Annual Sports Day Success</h3>
+                        <p>Our students showcased exceptional athletic skills at this year's sports day. Congratulations to all participants and winners!</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image">🏆</div>
+                    <div class="news-content">
+                        <span class="news-date">June 10, 2024</span>
+                        <h3>Science Fair Winners Announced</h3>
+                        <p>Brilliant projects from our students impressed judges and visitors. Five students advanced to the regional competition.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image">🎓</div>
+                    <div class="news-content">
+                        <span class="news-date">June 5, 2024</span>
+                        <h3>Graduation Ceremony 2024</h3>
+                        <p>Join us for the celebration of our graduating class. A memorable day filled with achievements and new beginnings.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image">🎨</div>
+                    <div class="news-content">
+                        <span class="news-date">May 28, 2024</span>
+                        <h3>Art Exhibition Opens</h3>
+                        <p>Our talented artists present their works in the annual art exhibition. A showcase of creativity and artistic expression.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="events">
+        <div class="container">
+            <div class="section-header">
+                <h2>Upcoming Events</h2>
+                <p>Mark your calendar for important school events</p>
+            </div>
+
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button id="prevMonth" class="calendar-nav">← Previous</button>
+                    <h3 id="currentMonth"></h3>
+                    <button id="nextMonth" class="calendar-nav">Next →</button>
+                </div>
+                <div id="calendar" class="calendar-grid"></div>
+            </div>
+
+            <div class="events-list">
+                <h3>Upcoming Events</h3>
+                <div id="eventsList" class="events-items">
+                    <!-- Events will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Directory Section -->
+    <section class="staff" id="staff">
+        <div class="container">
+            <div class="section-header">
+                <h2>Staff Directory</h2>
+                <p>Meet our dedicated team of educators</p>
+            </div>
+
+            <div class="staff-filters">
+                <button class="filter-btn active" data-filter="all">All Staff</button>
+                <button class="filter-btn" data-filter="administration">Administration</button>
+                <button class="filter-btn" data-filter="teaching">Teaching</button>
+                <button class="filter-btn" data-filter="support">Support</button>
+            </div>
+
+            <div class="staff-grid">
+                <!-- Administration -->
+                <div class="staff-card" data-category="administration">
+                    <div class="staff-image">👨‍💼</div>
+                    <h3>Dr. James Wilson</h3>
+                    <p class="staff-position">Principal</p>
+                    <p class="staff-bio">20+ years in education leadership</p>
+                    <div class="staff-contact">
+                        <a href="mailto:principal@school.edu">📧 Email</a>
+                        <a href="tel:+1234567890">📞 Call</a>
+                    </div>
+                </div>
+
+                <div class="staff-card" data-category="administration">
+                    <div class="staff-image">👩‍💼</div>
+                    <h3>Ms. Sarah Johnson</h3>
+                    <p class="staff-position">Vice Principal</p>
+                    <p class="staff-bio">15 years in academic administration</p>
+                    <div class="staff-contact">
+                        <a href="mailto:vp@school.edu">📧 Email</a>
+                        <a href="tel:+1234567891">📞 Call</a>
+                    </div>
+                </div>
+
+                <!-- Teaching Staff -->
+                <div class="staff-card" data-category="teaching">
+                    <div class="staff-image">👨‍🏫</div>
+                    <h3>Mr. Robert Brown</h3>
+                    <p class="staff-position">Mathematics Teacher</p>
+                    <p class="staff-bio">Specialist in advanced mathematics</p>
+                    <div class="staff-contact">
+                        <a href="mailto:rbrown@school.edu">📧 Email</a>
+                        <a href="tel:+1234567892">📞 Call</a>
+                    </div>
+                </div>
+
+                <div class="staff-card" data-category="teaching">
+                    <div class="staff-image">👩‍🏫</div>
+                    <h3>Ms. Emily Davis</h3>
+                    <p class="staff-position">English Teacher</p>
+                    <p class="staff-bio">Passionate about literature and writing</p>
+                    <div class="staff-contact">
+                        <a href="mailto:edavis@school.edu">📧 Email</a>
+                        <a href="tel:+1234567893">📞 Call</a>
+                    </div>
+                </div>
+
+                <div class="staff-card" data-category="teaching">
+                    <div class="staff-image">👨‍🔬</div>
+                    <h3>Dr. Michael Chen</h3>
+                    <p class="staff-position">Science Teacher</p>
+                    <p class="staff-bio">PhD in Environmental Science</p>
+                    <div class="staff-contact">
+                        <a href="mailto:mchen@school.edu">📧 Email</a>
+                        <a href="tel:+1234567894">📞 Call</a>
+                    </div>
+                </div>
+
+                <div class="staff-card" data-category="teaching">
+                    <div class="staff-image">👩‍🏫</div>
+                    <h3>Ms. Lisa Martinez</h3>
+                    <p class="staff-position">History Teacher</p>
+                    <p class="staff-bio">Expert in world history and cultures</p>
+                    <div class="staff-contact">
+                        <a href="mailto:lmartinez@school.edu">📧 Email</a>
+                        <a href="tel:+1234567895">📞 Call</a>
+                    </div>
+                </div>
+
+                <!-- Support Staff -->
+                <div class="staff-card" data-category="support">
+                    <div class="staff-image">👨‍⚕️</div>
+                    <h3>Mr. David Thompson</h3>
+                    <p class="staff-position">School Counselor</p>
+                    <p class="staff-bio">Certified school counselor and mentor</p>
+                    <div class="staff-contact">
+                        <a href="mailto:dthompson@school.edu">📧 Email</a>
+                        <a href="tel:+1234567896">📞 Call</a>
+                    </div>
+                </div>
+
+                <div class="staff-card" data-category="support">
+                    <div class="staff-image">👩‍⚕️</div>
+                    <h3>Ms. Jennifer Lee</h3>
+                    <p class="staff-position">School Nurse</p>
+                    <p class="staff-bio">Registered nurse with 10 years experience</p>
+                    <div class="staff-contact">
+                        <a href="mailto:jlee@school.edu">📧 Email</a>
+                        <a href="tel:+1234567897">📞 Call</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admissions Section -->
+    <section class="admissions" id="admissions">
+        <div class="container">
+            <div class="section-header">
+                <h2>Admissions</h2>
+                <p>Join our community of learners and achievers</p>
+            </div>
+
+            <div class="admissions-content">
+                <div class="admissions-info">
+                    <h3>Why Choose Bright Future Academy?</h3>
+                    <ul class="benefits-list">
+                        <li>✓ Experienced and dedicated faculty</li>
+                        <li>✓ Modern facilities and technology</li>
+                        <li>✓ Comprehensive curriculum</li>
+                        <li>✓ Strong emphasis on character development</li>
+                        <li>✓ Active extracurricular programs</li>
+                        <li>✓ Supportive learning environment</li>
+                    </ul>
+                </div>
+
+                <form class="admissions-form" id="admissionsForm">
+                    <h3>Application Form</h3>
+
+                    <div class="form-group">
+                        <label for="studentName">Student Name *</label>
+                        <input type="text" id="studentName" name="studentName" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentAge">Age *</label>
+                            <input type="number" id="studentAge" name="studentAge" min="5" max="18" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="grade">Grade Level *</label>
+                            <select id="grade" name="grade" required>
+                                <option value="">Select Grade</option>
+                                <option value="1">Grade 1</option>
+                                <option value="2">Grade 2</option>
+                                <option value="3">Grade 3</option>
+                                <option value="4">Grade 4</option>
+                                <option value="5">Grade 5</option>
+                                <option value="6">Grade 6</option>
+                                <option value="7">Grade 7</option>
+                                <option value="8">Grade 8</option>
+                                <option value="9">Grade 9</option>
+                                <option value="10">Grade 10</option>
+                                <option value="11">Grade 11</option>
+                                <option value="12">Grade 12</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parentName">Parent/Guardian Name *</label>
+                        <input type="text" id="parentName" name="parentName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parentEmail">Parent Email *</label>
+                        <input type="email" id="parentEmail" name="parentEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parentPhone">Parent Phone *</label>
+                        <input type="tel" id="parentPhone" name="parentPhone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address *</label>
+                        <input type="text" id="address" name="address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="previousSchool">Previous School</label>
+                        <input type="text" id="previousSchool" name="previousSchool">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interests">Areas of Interest</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="interests" value="sports"> Sports</label>
+                            <label><input type="checkbox" name="interests" value="arts"> Arts</label>
+                            <label><input type="checkbox" name="interests" value="music"> Music</label>
+                            <label><input type="checkbox" name="interests" value="science"> Science</label>
+                            <label><input type="checkbox" name="interests" value="debate"> Debate</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit Application</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parent Portal Section -->
+    <section class="portal" id="portal">
+        <div class="container">
+            <div class="section-header">
+                <h2>Parent Portal</h2>
+                <p>Access announcements, documents, and student information</p>
+            </div>
+
+            <div class="portal-tabs">
+                <button class="tab-btn active" data-tab="announcements">Announcements</button>
+                <button class="tab-btn" data-tab="documents">Documents</button>
+                <button class="tab-btn" data-tab="grades">Grades</button>
+            </div>
+
+            <!-- Announcements Tab -->
+            <div class="tab-content active" id="announcements">
+                <div class="announcements-list">
+                    <div class="announcement-item">
+                        <div class="announcement-header">
+                            <h4>School Closure - Holiday Break</h4>
+                            <span class="announcement-date">June 20, 2024</span>
+                        </div>
+                        <p>The school will be closed from June 21 to July 5 for the summer holiday break. Classes will resume on July 8, 2024.</p>
+                    </div>
+
+                    <div class="announcement-item">
+                        <div class="announcement-header">
+                            <h4>Parent-Teacher Conference Scheduled</h4>
+                            <span class="announcement-date">June 18, 2024</span>
+                        </div>
+                        <p>Parent-teacher conferences will be held on July 10 and 11. Please sign up for your time slot through the online portal.</p>
+                    </div>
+
+                    <div class="announcement-item">
+                        <div class="announcement-header">
+                            <h4>New Lunch Menu Available</h4>
+                            <span class="announcement-date">June 15, 2024</span>
+                        </div>
+                        <p>The new lunch menu for the upcoming term is now available. Please review dietary options and preferences with your child.</p>
+                    </div>
+
+                    <div class="announcement-item">
+                        <div class="announcement-header">
+                            <h4>Field Trip Permission Forms Due</h4>
+                            <span class="announcement-date">June 12, 2024</span>
+                        </div>
+                        <p>Permission forms for the upcoming science field trip are due by June 25. Download the form from the documents section.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Tab -->
+            <div class="tab-content" id="documents">
+                <div class="documents-list">
+                    <div class="document-item">
+                        <span class="doc-icon">📄</span>
+                        <div class="doc-info">
+                            <h4>School Handbook 2024-2025</h4>
+                            <p>Complete school policies and procedures</p>
+                        </div>
+                        <a href="#" class="btn btn-small">Download</a>
+                    </div>
+
+                    <div class="document-item">
+                        <span class="doc-icon">📋</span>
+                        <div class="doc-info">
+                            <h4>Field Trip Permission Form</h4>
+                            <p>Science field trip - June 28, 2024</p>
+                        </div>
+                        <a href="#" class="btn btn-small">Download</a>
+                    </div>
+
+                    <div class="document-item">
+                        <span class="doc-icon">📊</span>
+                        <div class="doc-info">
+                            <h4>Academic Calendar 2024-2025</h4>
+                            <p>Important dates and holiday schedule</p>
+                        </div>
+                        <a href="#" class="btn btn-small">Download</a>
+                    </div>
+
+                    <div class="document-item">
+                        <span class="doc-icon">🏥</span>
+                        <div class="doc-info">
+                            <h4>Health & Safety Guidelines</h4>
+                            <p>Updated health protocols for the new term</p>
+                        </div>
+                        <a href="#" class="btn btn-small">Download</a>
+                    </div>
+
+                    <div class="document-item">
+                        <span class="doc-icon">📚</span>
+                        <div class="doc-info">
+                            <h4>Supply List by Grade</h4>
+                            <p>Required materials for each grade level</p>
+                        </div>
+                        <a href="#" class="btn btn-small">Download</a>
+                    </div>
+
+                    <div class="document-item">
+                        <span class="doc-icon">💰</span>
+                        <div class="doc-info">
+                            <h4>Tuition & Fees Schedule</h4>
+                            <p>Payment plans and financial information</p>
+                        </div>
+                        <a href="#" class="btn btn-small">Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grades Tab -->
+            <div class="tab-content" id="grades">
+                <div class="grades-container">
+                    <div class="student-selector">
+                        <label for="studentSelect">Select Student:</label>
+                        <select id="studentSelect">
+                            <option value="">Choose a student</option>
+                            <option value="student1">Emma Johnson - Grade 5</option>
+                            <option value="student2">Liam Smith - Grade 8</option>
+                        </select>
+                    </div>
+
+                    <div id="gradesDisplay" class="grades-display" style="display: none;">
+                        <table class="grades-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Q1</th>
+                                    <th>Q2</th>
+                                    <th>Q3</th>
+                                    <th>Q4</th>
+                                    <th>Average</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gradesBody">
+                                <!-- Grades will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Bright Future Academy is committed to providing quality education and fostering the development of well-rounded individuals.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#news">News</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#admissions">Admissions</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📧 info@brightfuture.edu</p>
+                    <p>📞 +1 (555) 123-4567</p>
+                    <p>📍 123 Education Street, City, State 12345</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Twitter</a>
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Bright Future Academy. All rights reserved.</p>
+                <a style="text-decoration: none;" href="https://hppeter.vercel.app" target="_blank">
+                <p style="color: rgb(137, 227, 220);">Designed by <span style="color: rgb(17, 112, 237);">HP Peter Tech Studio</span></p>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
